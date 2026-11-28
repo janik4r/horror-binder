@@ -1945,7 +1945,7 @@ h1 span { font-family: "IM Fell English SC", var(--font-display); font-size: max
       var o = JSON.parse(t);
       if (!o || typeof o.ticks !== "object") throw new Error("format");
       window.SB_API.setTicks(o.ticks);
-      msg("Haken geladen: " + Object.keys(o.ticks).length + " Änderungen.");
+      var n = Object.keys(o.ticks).length; msg("Haken geladen, " + n + (n === 1 ? " Karte" : " Karten") + " übernommen.");
     }).catch(function () { msg("Die Datei passt nicht."); });
   });
 })();
