@@ -846,9 +846,10 @@ h1 span { font-family: "IM Fell English SC", var(--font-display); font-size: max
     if (saved.set) state.set = saved.set;
     if (saved.show) state.show = saved.show;
     if (saved.sort) state.sort = saved.sort;
-    if (saved.view === "list" || saved.view === "tiles") state.view = saved.view;
+    if (window.innerWidth < 640) state.view = "list";
+    if (saved.v2 && (saved.view === "list" || saved.view === "tiles")) state.view = saved.view;
   } catch (e) {}
-  function saveUi() { try { localStorage.setItem("spookybinder-ui1", JSON.stringify({ set: state.set, show: state.show, sort: state.sort, view: state.view })); } catch (e) {} }
+  function saveUi() { try { localStorage.setItem("spookybinder-ui1", JSON.stringify({ set: state.set, show: state.show, sort: state.sort, view: state.view, v2: 1 })); } catch (e) {} }
   try { if (window.innerWidth < 640) $("index").open = false; } catch (e) {}
   $("sort").value = state.sort;
   if ($("sort").value !== state.sort) { state.sort = "alt"; $("sort").value = "alt"; }
@@ -1546,9 +1547,10 @@ h1 span { font-family: "IM Fell English SC", var(--font-display); font-size: max
     mb.appendChild(nm);
     var sub = el("span", "r-sub");
     var sn = setName(c);
-    sub.appendChild(codeBadge(sn));
+    if (showSet) sub.appendChild(codeBadge(sn));
     if (c.number) sub.appendChild(el("span", "r-num", "#" + c.number));
     if (showSet) sub.appendChild(el("span", "r-set", sn));
+    else if (c.rarity) sub.appendChild(el("span", "r-set", c.rarity));
     mb.appendChild(sub);
     mb.addEventListener("click", function () { state.open[c.id] = !state.open[c.id]; var n = row(c, showSet); li.replaceWith(n); var b2 = n.querySelector(".r-main"); if (b2) b2.focus(); });
     li.appendChild(mb);
@@ -1561,7 +1563,6 @@ h1 span { font-family: "IM Fell English SC", var(--font-display); font-size: max
       if (top.own) { var tr = trendEl(c); if (tr) pv.appendChild(tr); }
       pr.appendChild(pv);
       if (bx[1] && bx[1].v != null) { var p2 = el("span", "r-p2", bx[1].l + " "); p2.appendChild(el("b", null, fmt(bx[1].v))); pr.appendChild(p2); }
-      pr.appendChild(el("span", "r-cond", condTxt(c)));
     } else pr.appendChild(el("span", "r-none", "kein Preis"));
     li.appendChild(pr);
 
@@ -1581,6 +1582,7 @@ h1 span { font-family: "IM Fell English SC", var(--font-display); font-size: max
       if (state.editing === c.id) det.appendChild(priceRow(c));
       else {
         var info = el("div", "r-info");
+        if (hasPrice(c) && condTxt(c)) info.appendChild(el("span", null, "Angebot " + condTxt(c)));
         if (hasPrice(c) && c.priceDate) info.appendChild(el("span", null, "Preis vom " + c.priceDate));
         if (hasPrice(c) && typeof c.pricePrev === "number") info.appendChild(el("span", null, "davor " + fmt(c.pricePrev) + (c.pricePrevDate ? " (" + c.pricePrevDate + ")" : "")));
         if (c.priceNote) info.appendChild(el("span", "p-tag", c.priceNote));
