@@ -1,4 +1,4 @@
-const V = 2;
+const V = 3;
 const APP = "sb-app-v" + V, IMG = "sb-img-v1", FONT = "sb-fonts-v1";
 const FILES = ["./", "index.html", "data.js", "manifest.webmanifest", "icon_180.png", "icon_192.png", "icon_512.png" , "e_bw.webp", "e_dp.webp", "e_ex.webp", "e_meg.webp", "e_sm.webp", "e_sv.webp", "e_swsh.webp", "e_wotc.webp", "e_xy.webp", "i_30thc-tm94.jpg", "i_30thc-trr19.jpg", "i_clb-13.jpg", "i_mep-MEP073.jpg", "i_mep-MEP088.jpg", "i_smp-SM125.jpg", "i_smp-SM193.jpg", "i_smp-SM195.jpg", "i_smp-SM197.jpg", "i_smp-SM199.jpg", "i_swsh10tg-TG24.jpg", "l_30th.webp", "l_cel25cc.webp", "l_me06.webp", "l_sm35.webp", "l_sv05.webp", "l_svp.webp"];
 self.addEventListener("install", e => {
@@ -24,7 +24,7 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const u = new URL(req.url);
-  if (u.hostname === "assets.tcgdex.net") return e.respondWith(corsFirst(req, IMG).catch(() => Response.error()));
+  if (u.hostname === "assets.tcgdex.net" || u.hostname === "images.pokemontcg.io") return e.respondWith(corsFirst(req, IMG).catch(() => Response.error()));
   if (u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") return e.respondWith(corsFirst(req, FONT).catch(() => Response.error()));
   if (u.origin === location.origin) {
     if (req.mode === "navigate") return e.respondWith(caches.open(APP).then(c => c.match("index.html")).then(hit => hit || fetch(req)));

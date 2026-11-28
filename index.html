@@ -796,7 +796,7 @@ h1 span { font-family: "IM Fell English SC", var(--font-display); font-size: max
   function ik(k) { return "k_" + k.replace(/[^A-Za-z0-9]+/g, "_"); }
   function pic(kind, name, cls, alt) {
     var u = state.imgs[ik(kind + ":" + name)], fb = false;
-    if ((!u || !/^(https:\/\/|\/_blob\/|[a-z]_[\w.\-]+\.(?:jpg|webp|png)$)/.test(u)) && kind === "set" && typeof TCG !== "undefined" && TCG[name]) { u = "https://assets.tcgdex.net/en/" + TCG[name] + "/logo.png"; fb = true; }
+    if ((!u || !/^(https:\/\/|\/_blob\/|[a-z]_[\w.\-]+\.(?:jpg|webp|png)$)/.test(u)) && kind === "set" && typeof TCG !== "undefined" && TCG[name]) { u = "https://assets.tcgdex.net/en/" + TCG[name] + (/\.(png|webp)$/.test(TCG[name]) ? "" : "/logo.png"); fb = true; }
     if (!u || !/^(https:\/\/|\/_blob\/|[a-z]_[\w.\-]+\.(?:jpg|webp|png)$)/.test(u)) return null;
     var im = el("img", cls); im.alt = alt || ""; im.decoding = "async";
     var SZ = { "chip-logo": [2900, 150, 40], "set-logo": [8400, 270, 74], "era-logo": [16000, 380, 104], "era-logo-s": [4600, 180, 56] }[cls];
@@ -1887,7 +1887,7 @@ h1 span { font-family: "IM Fell English SC", var(--font-display); font-size: max
     var u = {};
     (window.SB_CARDS || []).forEach(function (c) { if (c.img && /^https:/.test(c.img)) u[c.img] = 1; });
     var t = window.SB_TCG || {};
-    Object.keys(t).forEach(function (k) { u["https://assets.tcgdex.net/en/" + t[k] + "/logo.png"] = 1; });
+    Object.keys(t).forEach(function (k) { u["https://assets.tcgdex.net/en/" + t[k] + (/\.(png|webp)$/.test(t[k]) ? "" : "/logo.png")] = 1; });
     return Object.keys(u);
   }
   function put(cache, url) {
